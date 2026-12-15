@@ -1,0 +1,718 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%
+% SIIT Thesis Template
+%
+% Instructions
+% 1. In this file (thesis.tex) you should edit:
+%    a. Thesis Data, e.g. title, author
+%    b. Committee members on the Signatures page
+%    c. Chapters, adding/deleting chapters
+%    d. Appendices, adding/deleting appendices
+%
+% 2. Optionally, in this file you may edit:
+%    a. Packages, adding/deleting required LaTeX packages
+%    b. Authors Commands, adding/deleting your own LaTeX commands
+%    c. Remove the inclusion of acrynoms
+%    d. References, to switch from using BibTeX to a .bbl file
+%
+% 3. The main content of the thesis should be in the following files:
+%    a. ack.tex
+%    b. abstract.tex
+%    c. acronyms.tex (optional)
+%    d. chapter1.tex, chapter2.tex, ...
+%    e. appendixA.tex, appendixB.tex, ...
+%    f. refs.bib (if using BibTeX) or refs.tex (if manual editing refs)
+%
+% \SVN $Revision: 840 $
+% \SVN $Author: sgordon $
+% \SVN $Date: 2014-05-12 13:39:14 +0700 (Mon, 12 May 2014) $
+% \SVN $URL: https://sandilands.info/svn/Common/Styles/siitthesis/thesis.tex $
+%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\documentclass[12pt,a4paper,oneside]{book}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%
+% Packages
+% (add/remove packages as needed)
+%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% Required packages for thesis layout (do not remove)
+\usepackage{siitthesis} % Commands for formatting according SIIT thesis style
+
+% Other packages (add/delete packages as desired)
+%\usepackage{graphicx}
+%\usepackage{svn}
+%\usepackage[plainpages=false]{hyperref}
+\PassOptionsToPackage{hyphens}{url}\usepackage{hyperref}
+%\usepackage{url}
+%\usepackage{amsmath}
+%\usepackage{amssymb}
+%\usepackage{amsthm}
+\usepackage[dvips]{graphicx}
+\usepackage[fleqn]{amsmath}
+\usepackage{amsthm}
+\usepackage[varg]{txfonts}
+\usepackage{latexsym}
+\usepackage{amssymb}
+%\usepackage{algorithm}
+%% Use algorithmicx which gives more functionality and flexibility than algorithmic package
+%\usepackage{algorithmic}
+%\usepackage{algorithmicx,algpseudocode}
+\usepackage{cases}
+\usepackage{multicol}
+\usepackage{multirow}
+\usepackage{color}
+%\usepackage{caption}
+\usepackage{subcaption}     % NOTE: for this package to work, you need to update koma-script to 3.49.1 or later in your TeXLive distribution
+\usepackage{mathtools}
+\usepackage{float}
+\usepackage[capitalize]{cleveref}
+%\usepackage{cite}
+%\usepackage[round]{natbib} %for round bracket with apalike ref
+\usepackage{tabularx}
+\usepackage{tabu}
+\usepackage{longtable}
+\usepackage{ltablex}
+\usepackage{fixmath}
+\usepackage{physics,siunitx,booktabs}
+%%\usepackage{subfig}
+
+\setlength{\mathindent}{0cm} % no indent for equations
+
+\usepackage[style=apa,natbib=true,backend=biber, isbn=false,url=false, firstinits=true,doi=false, maxcitenames=2, mincitenames=1, maxbibnames=99, minbibnames=99]{biblatex}
+
+\crefname{equation}{Eqn.}{Eqns.}    % get cleveref to use eqn instead of eq as the abbreviation for equation
+\Crefname{equation}{Equation}{Equations}
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyhead[R]{\thepage}
+\setlength{\parindent}{4em}
+\setlength{\parskip}{1em}
+\renewcommand{\baselinestretch}{1.4}
+
+\usepackage{nomencl, etoolbox,ragged2e}
+% need to run "makeindex thesis.nlo -s nomencl.ist -o thesis.nls" to generate the nomenclature
+
+
+%\usepackage{tikz} % for drawing
+%\usetikzlibrary{shapes.geometric, arrows} % for drawing flowcharts
+%\usepackage[siunitx]{circuitikz} % for drawing circuits
+
+%%% add indent in the first paragrapgh
+%\usepackage{indentfirst}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Set up nomencl
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\makenomenclature
+%\RequirePackage{ifthen}
+%\renewcommand\nomgroup[1]{%
+    %    \item[\bfseries
+    %    \ifstrequal{#1}{A}{Abbreviations}{%
+        %        \ifstrequal{#1}{S}{Symbols}{}}]
+    %}
+\renewcommand{\nomname}{List of Abbreviations and Symbols}
+\newcommand{\nomsubtitle}[1]{\item[\bfseries #1]}
+\renewcommand\nomgroup[1]{\def\nomtemp{\csname nomstart#1\endcsname}\nomtemp}
+
+\newcommand{\nomstartA}{\item[\bfseries Abbreviations]\textbf{Terms}}
+\newcommand{\nomstartS}{\item[\bfseries Symbols]\textbf{Terms}}
+
+\renewcommand*{\nompreamble}{\markboth{\nomname}{\nomname}}
+\setlength{\nomlabelwidth}{4cm}
+
+\newcommand{\nomdescr}[1]{\parbox[t]{12cm}{\RaggedRight #1}}
+
+\newcommand{\nomtypeA}[3][]{\nomenclature[A#1]{#2}{\nomdescr{#3}}}
+\newcommand{\nomtypeS}[3][]{\nomenclature[S#1]{#2}{\nomdescr{#3}}}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Change section font size and spacing
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\usepackage{titlesec}
+
+% set spacing before and after heading
+% em = roughly the width of an 'M' (uppercase) in the current font (it depends on the font used)
+% ex = roughly the height of an 'x' (lowercase) in the current font (it depends on the font used)
+% See more in https://www.overleaf.com/learn/latex/Lengths_in_LaTeX
+\titlespacing\chapter{0pt}{2em}{1em}  % set 2em before and 1.5em after the chapter heading
+%\titlespacing\chapter{0pt}{12pt plus 4pt minus 2pt}{1.5em plus 2pt minus 2pt}
+\titlespacing\section{0pt}{1em}{1ex}
+\titlespacing\subsection{0pt}{1em}{1ex}
+\titlespacing\subsubsection{0pt}{1em}{1ex}
+
+\titleformat{\section}
+{\normalfont\fontsize{13}{16}\bfseries}{\thesection}{1em}{}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Customize alignment page number of Table of content
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\usepackage{lipsum}
+\usepackage{titletoc}
+\titlecontents{chapter}
+[5em] %5.3
+{\bigskip}
+{\contentslabel[\MakeUppercase{\chaptername}~\thecontentslabel]{5.5em}}%\thecontentslabel
+{\hspace*{-5.5em}}% unnumbered chapters
+{\titlerule*[1pc]{}\contentspage}[\smallskip]%
+%
+\titlecontents{section}
+[2em] % indent for section
+{\smallskip}
+{\thecontentslabel\enspace}%\thecontentslabel
+{\hspace*{-5.5em}}
+{\titlerule*[1pc]{}\contentspage}%]
+
+\titlecontents{subsection}
+[2em] % indent for subsection
+{\smallskip}
+{\thecontentslabel\enspace}%\thecontentslabel
+{\hspace*{-7.12em}}
+{\titlerule*[1pc]{}\contentspage}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Remove colon from figure's and table's caption
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\usepackage[labelfont=bf]{caption}  % make Figure xx in bold
+%\captionsetup[table]{labelsep=space,justification=right,singlelinecheck=off}
+%\captionsetup[table]{labelsep=space,singlelinecheck=off}
+%\captionsetup[table]{labelsep=space,justification=centerlast,singlelinecheck=off,skip=0pt}
+\captionsetup[table]{labelsep=space,justification=raggedright,singlelinecheck=off,skip=0pt} % align Table caption to left
+\captionsetup[figure]{labelsep=space}
+
+
+% For book/report class (chapter-level bibliography)
+\defbibheading{mybib}[\bibname]{%
+    \chapter*{#1}%
+}
+
+%%% add indent in the first paragrapgh
+\usepackage{indentfirst}
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Remove colon from figure's and table's caption
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\usepackage{caption}
+\captionsetup[table]{labelsep=space}
+\captionsetup[figure]{labelsep=space}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%
+% Thesis Data
+% (edit each field)
+%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Thesis Title in mixed case
+\newcommand{\thesistitle}{Title}
+
+
+
+% Student name (author of the thesis)
+\newcommand{\thesisauthor}{Name}
+
+% Degree that this thesis is for
+\newcommand{\thesisdegree}{Master of Science (Engineering and Technology)}
+
+% Month and year of thesis publication (obtained from SIIT)
+\newcommand{\thesisdate}{date}
+
+% Academic year for thesis submission
+\newcommand{\thesisyear}{year}
+
+% Institute/department
+\newcommand{\thesisinstitute}{Sirindhorn International Institute of Technology}
+
+% University
+\newcommand{\thesisuni}{Thammasat University}
+
+% Degrees that student already has; separate degrees with \\
+\newcommand{\thesispastdegrees}{degree 1 (major), university, year\\degree 2 (major), university, year}
+
+
+
+%% Graphics path and formats (package: graphicx). Add directories that contain
+%% figures that you want to include
+\graphicspath{{./images/}}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%% EXTRA package add here %%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%%%%%%%%%%%%%%%%% Change the format of chapter title %%%%%%%%%%%%%%%%%%%%%%%%
+\usepackage{titlesec}
+\titleformat{\section}
+{\normalfont\fontsize{13}{16}\bfseries}{\thesection}{1em}{}
+
+%%%%%%%%%%% Change Chapter format
+\titleformat{\chapter}
+[display] % shape
+{\bfseries\Large}
+{
+    \centering
+    CHAPTER \ \thechapter
+} % label
+{0.5ex} % sep
+{
+    \vspace{-1ex}
+    \centering
+    \MakeUppercase
+} % before-code
+[
+\vspace{-0.5ex}%
+] % after-code
+
+
+%%%%%%%%%%% For plotting graphs %%%%%%%%%%%%%%%%%%%%%%%%
+\usepackage{pgfplots}
+%%%%%%%%%%%%%%% For zooming the graph %%%%%%%%%%%%%%
+\usepgfplotslibrary{units}
+\usetikzlibrary{spy,backgrounds}
+\usepackage{pgfplotstable}
+
+%%%%%%%%% For multi-column in the table
+\usepackage{multirow}
+
+
+%%%%%%%%%%% For trikx axis %%%%%%%%%%%%%%%%%%%
+\usepackage{textcomp}
+\usepackage{float}
+%%%%%%%%%%%% For drawing flowchart %%%%%%%%%%%%%%%%%%%%%
+%\usepackage{tikz}
+%\usetikzlibrary{shapes.geometric, arrows}
+%\usetikzlibrary{shapes.misc}
+%% The trikz setup
+%\tikzstyle{startstop} = [rectangle, rounded corners, minimum width=3cm, minimum height=1cm,text centered, draw=black, fill=white!30]
+%\tikzstyle{io} = [trapezium, trapezium left angle=70, trapezium right angle=110, minimum width=3cm, minimum height=1cm, text centered, draw=black, fill=blue!30]
+%\tikzstyle{process} = [rectangle, minimum width=3cm, minimum height=1cm, text centered, draw=black, fill=white!30]
+%\tikzstyle{decision} = [diamond, minimum width=3cm, minimum height=1cm, text centered, draw=black, fill=green!30]
+
+\tikzstyle{arrow} = [thick,->,>=stealth]
+
+
+%%% For writing the vector
+%\newcommand*{\vv}[1]{\vec{\mkern0mu#1}}
+
+%%%%%%%%%%%%%%%%%%%% for writing algorithm %%%%%%%%%%%%%
+%\usepackage{algorithm}
+%\usepackage[noend]{algpseudocode}
+%% \usepackage{algpseudocode}
+%\usepackage{algorithmicx}%
+
+
+% name of .bib file
+\addbibresource{references.bib}
+\addbibresource{publications.bib}
+
+% list the item which tab indent after the first line
+\usepackage{enumitem}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%
+% Font Cover
+% (do not edit)
+%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% %%%%% for adjusting the format of LoF %%%%%%%
+% \usepackage{tocloft}
+
+
+\begin{document}
+    \begin{refsection}[references]
+    \frontmatter
+    \setlength{\parskip}{0pt plus1pt minus1pt}
+    \pagestyle{empty}
+    \begin{center}
+        \begin{spacing}{1}
+            \begin{figure}[h]
+                \center
+                \includegraphics[width=0.2\textwidth]{thammasat.png}
+            \end{figure}
+        \end{spacing}
+        \vspace*{10mm}
+        \textbf{\Large\MakeUppercase\thesistitle}\\
+        \vspace*{40mm}
+        \textbf{BY}\\
+        \vspace*{10mm}
+        \textbf{\MakeUppercase\thesisauthor}
+        %\vfill
+        \vspace*{40mm}
+        \begin{spacing}{1.3}
+            \textbf{
+                A THESIS SUBMITTED IN PARTIAL FULFILLMENT OF\\
+                THE REQUIREMENTS FOR THE MASTER OF SCIENCE\\
+                (ENGINEERING AND TECHNOLOGY)\\
+                %\MakeUppercase\thesisdegree\\
+                \MakeUppercase\thesisinstitute\\
+                \MakeUppercase\thesisuni\\
+                ACADEMIC YEAR \thesisyear\\
+                COPYRIGHT OF THAMMASAT UNIVERSITY\\
+            }
+        \end{spacing}
+    \end{center}
+    \newpage
+
+    %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+    %
+    % Title Page
+    % (do not edit)
+    %
+    %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%
+%    \pagestyle{empty}
+%    \begin{center}
+%        \vspace*{6mm}
+%        \begin{spacing}{1.4}
+%            \textbf{\Large\MakeUppercase\thesistitle}
+%        \end{spacing}
+%        \vspace*{40mm}
+%        \textbf{BY}\\
+%        \vspace*{10mm}
+%        \textbf{\MakeUppercase\thesisauthor}
+%        %\vfill
+%        \vspace*{70mm}
+%        \begin{spacing}{1.3}
+%            \textbf{
+%                A THESIS SUBMITTED IN PARTIAL FULFILLMENT OF\\
+%                THE REQUIREMENTS FOR THE MASTER OF SCIENCE\\
+%                (ENGINEERING AND TECHNOLOGY)\\
+%                %\MakeUppercase\thesisdegree\\
+%                \MakeUppercase\thesisinstitute\\
+%                \MakeUppercase\thesisuni\\
+%                ACADEMIC YEAR \thesisyear\\
+%                COPYRIGHT OF THAMMASAT UNIVERSITY\\
+%            }
+%        \end{spacing}
+%    \end{center}
+%    \newpage
+
+
+    %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+    %
+    % Signatures
+    % (only edit the table of thesis committee)
+    %
+    %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+    %\addcontentsline{toc}{section}{Signature Page}
+    %\vspace*{2mm}
+    \begin{center}
+        \vspace*{10mm}
+        \MakeUppercase\thesisuni\\
+        \MakeUppercase\thesisinstitute\\
+        \vspace*{5mm}
+        THESIS\\
+        \vspace*{5mm}
+        BY\\
+        \vspace*{5mm}
+        \MakeUppercase\thesisauthor\\
+        \vspace*{5mm}
+        ENTITLED\\
+        \vspace*{5mm}
+        \MakeUppercase\thesistitle\\
+        \vspace*{5mm}
+        was approved as partial fulfillment of the requirements for\\
+        the Master of Science (Engineering and Technology)\\
+        \vspace*{4mm}
+        on \thesisdate\\
+    \end{center}
+    \vspace*{0mm}
+    \begin{table}[h]
+        \setlength{\tabcolsep}{0.7ex}
+        \begin{tabular}{llrl}
+            %%============================================================================
+            %% Example for PhD Thesis
+            Chairperson && \\ \cline{3-3}
+            &&\raisebox{-1.5ex}{(Assistant\ Professor\  xx xx, Ph.D.)}\\[3.5ex]
+            Member and Advisor && \\ \cline{3-3}
+            &&\raisebox{-1.5ex}{(Assistant\ Professor\ xx xx, Ph.D.)}\\[3.5ex]
+            Member and Co-advisor && \\ \cline{3-3}
+            &&\raisebox{-1.5ex}{(Professor\ xx xx, Ph.D.)}\\[3.5ex]
+            Member &&\\ \cline{3-3}
+            &&\raisebox{-1.5ex}{(Associate\ Professor\  xx xx, Ph.D.)}\\[3.5ex]
+            Director &&\\ \cline{3-3}
+            &&\raisebox{-1.5ex}{(Associate\ Professor\ Kriengsak Panuwatwanich, Ph.D. )}\\[3.5ex]
+            %
+            %%External Examiner: Professor\ Dr.\ xx xx\\[3.5ex]
+            %%============================================================================
+        \end{tabular}
+    \end{table}
+
+    \newpage
+
+
+    %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+    %
+    % Abstract
+    % (do not edit here; instead edit the file abstract.tex)
+    %
+    %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+    %%\pagestyle{plain}
+    %%\setcounter{page}{1}
+
+    % \pagestyle{fancy}
+    % \setcounter{page}{1}
+    % \pagenumbering{Roman} %Roman/roman/arabic
+    % \fancyhf{} % sets both header and footer to nothing
+    % \renewcommand{\headrulewidth}{0pt}
+    % %\fancyhead[R]{(\thepage)} 	%keeps round bracket with arabic, (1), but not () seen in toc list
+    % \fancyhead[R]{\thepage} 	%keeping () makes round bracket, but not in toc list
+
+    \pagestyle{fancy}
+    \pagenumbering{arabic}  % Show page number in ROMAN
+    \renewcommand*{\thepage}{(~\arabic{page}~)}
+    \fancyhf{} % sets both header and footer to nothing
+    \renewcommand{\headrulewidth}{0pt}
+    \fancyhead[R]{\thepage}
+
+
+    \addcontentsline{toc}{chapter}{ABSTRACT}
+    %\chapter*{ABSTRACT}
+    %
+    \begin{table} [H]
+        %\begin{minipage}{3cm}
+        \begin{center}
+            % \begin{adjustbox}{width=1.0 \textwidth}
+                \begin{tabular}{p{5.8cm} p{8.2cm}}
+                    %\hline\noalign{\smallskip}
+                    Thesis Title & TITLE
+                    \\
+                    Author          & \thesisauthor \\
+                    Degree            & Master of Science (Engineering and \\
+                    &Technology)\\
+                    Faculty/University & Sirindhorn International Institute of Technology Thammasat University  \\
+                    Thesis Advisor     & Tanyakarn Treeratanaphitak, Ph.D                                                               \\
+                    Academic Years     & YEAR                                                                                                             \\
+                \end{tabular}
+                %\end{adjustbox}
+            \end{center}
+        \end{table}
+
+
+
+        %
+        \vspace*{10mm}
+        \begin{center}
+            \textbf{\LARGE ABSTRACT}
+        \end{center}
+        \vspace*{10mm}
+        \indent
+
+
+
+        \input{abstract}
+
+        \newpage
+
+        %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+        %
+        % Acknowledgement
+        % (do not edit here; instead edit the file ack.tex)
+        %
+        %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+        \addcontentsline{toc}{chapter}{ACKNOWLEDGMENTS}
+        \chapter*{ACKNOWLEDGMENTS}
+        { \parindent0.5in
+            \indent
+            \input{ack}
+        }
+        \clearpage
+
+        \newpage
+
+        %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+        %
+        % Table of Contents, Figures and Tables
+        % (comment/uncomment any tables/lists that you desire)
+        %
+        %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+        \addcontentsline{toc}{chapter}{TABLE OF CONTENTS}
+        \tableofcontents
+        \newpage
+        \addcontentsline{toc}{chapter}{LIST OF FIGURES}
+        \listoffigures
+        \newpage
+        \addcontentsline{toc}{chapter}{LIST OF TABLES}
+        \listoftables
+        \newpage
+        %\addcontentsline{toc}{section}{List of Listings}
+        %\lstlistoflistings
+        %\newpage
+
+
+        %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+        %
+        % List of Acronyms (Optional)
+        %
+        %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+         \addcontentsline{toc}{chapter}{LIST OF ABBREVIATIONS AND SYMBOLS}
+         % run 'makeindex thesis.nlo -s nomencl.ist -o thesis.nls' in the command line
+         % in this folder after the first compilation to generate the nomenclature
+         \printnomenclature
+
+
+        %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+        %
+        % Chapters
+        % (edit the files chapter1.tex, chapter2.tex, ...)
+        %
+        %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+        \mainmatter
+
+        \pagestyle{fancy}
+        \pagenumbering{arabic}
+        \fancyhf{} % sets both header and footer to nothing
+        \renewcommand{\headrulewidth}{0pt}
+        \fancyhead[R]{\thepage}
+
+        \setlength{\parindent}{0.5in}
+        \clearpage
+        \input{chapter_01.tex}
+        \input{chapter_02.tex}
+        \input{chapter_03.tex}
+        \input{chapter_04.tex}
+        \input{chapter_05.tex}
+        %
+
+        %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+        %
+        % References
+        % (\bibliography refers to your BibTeX .bib file, e.g. refs.bib)
+        %
+        %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+        \newpage
+        \backmatter
+        \clearpage
+        \cleardoublepage % needed to ensure TOC page number is correct
+        %% There is still a bug with the PDF hyperlink: clicking on the References
+        %% link in the PDF takes you to last page of previous chapter, not to start
+        %% of references
+
+        \addcontentsline{toc}{chapter}{REFERENCES}
+
+        %% These two commands are for when using BibTeX (i.e. most common)
+        %% Change 'refs' to be the name of your .bib file
+        %\bibliographystyle{abbrv}
+        %\bibliographystyle{plain}
+
+        %\bibliographystyle{apalike}
+
+        \printbibliography[resetnumbers=true,title={References}]
+
+        %%\usepackage[round]{natbib}
+        %%%to your preamble for round brackets.
+        %%%For regular in text citations, use
+        %%\citet{<key>} % or \cite{<key>}
+        %%%and for citations enclosed in parentheses use
+        %%\citep{<key>}
+
+
+
+
+
+
+
+
+        %or
+        %\input{thesis_ref}
+        %% In the final version of your thesis you may copy the generated .bbl file
+        %% to a .tex file (e.g. copy thesis.bbl to refs.tex) and input that .tex
+        %% file. This allows you to make minor manual edits to the references.
+        %% Uncomment the following line; comment out the two above commands.
+        %\input{refs}
+
+
+        %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+        %
+        % Appendices
+        % (edit the files appendixA.tex, appendixB.tex, ...)
+        %
+        %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+        %=========Add 1 page before Appendix===============
+        \newpage
+        \addtocontents{toc}{\protect\addvspace{15pt}}
+        \addcontentsline{toc}{chapter}{APPENDICES}
+        %\addcontentsline{toc}{chapter}{APPENDIX} % change to this if only one appendix chapter
+        \topskip0pt
+        \vspace*{\fill}
+        \hfill
+        \textbf{\LARGE \uppercase{Appendices}}
+        %\textbf{\LARGE \uppercase{Appendix}}  % change to this if only one appendix chapter
+        \hfill
+        \vspace*{\fill}
+        \newpage
+
+        %%%=========Customize depth layer of Appendix in Table of Content===============
+        \addtocontents{toc}{\protect\setcounter{tocdepth}{0}}
+        %\makeatletter
+        %\addtocontents{toc}{%
+            %%  \begingroup
+            %  \let\protect\l@chapter\protect\l@section
+            %%  \let\protect\l@section\protect\l@subsubsection
+            %%  \let\protect\l@subsection\protect\l@subsubsection
+            %}
+        %\makeatother
+        %%=========Customize depth layer of Appendix in Table of Content===============
+        \appendix
+        %\begin{appendices}
+        \input{appendixA}
+%        \input{appendixB}
+        %\end{appendices}
+
+
+        % must put back tocdepth to 1, otherwise list of tables and list of figures are empty
+        \addtocontents{toc}{\protect\setcounter{tocdepth}{1}}
+        \end{refsection}
+
+        %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+        %
+        % Acknowledgement
+        % (do not edit here; instead edit the file ack.tex)
+        %
+        %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%        \thispagestyle{fancy}
+
+        \newpage
+        \addcontentsline{toc}{chapter}{BIOGRAPHY}
+        \chapter*{BIOGRAPHY}
+        %
+        \begin{refsection}[publications]
+        \begin{table}[h]
+            \setlength{\tabcolsep}{0.7ex}
+            \begin{tabular}{lllllllllll}
+                %%============================================================================
+                Name &&&&& \hspace*{25mm} \thesisauthor\\
+                Date of Birth &&&&& \hspace*{25mm}  DOB \\
+                Education &&&&& \hspace*{25mm} year: degree\\
+                &&&&& \hspace*{25mm} major\\
+                &&&&& \hspace*{25mm} uni\\
+                %%============================================================================
+            \end{tabular}
+        \end{table}
+        %
+
+        \noindent Publications
+        \nocite{*}
+        \vspace{-1em}
+        \printbibliography[resetnumbers=true,heading=none]
+        \noindent
+        \end{refsection}
+
+
+
+
+
+
+
+
+
+    \end{document}
+

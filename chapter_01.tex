@@ -1,0 +1,171 @@
+% \chapter{Introduction}
+\chapter{INTRODUCTION}\label{ch:intro}
+%\titlespacing\chapter{0pt}{0pt}{0pt}
+
+This is a draft of the official Latex template for SIIT Master or PhD Thesis.
+It has been revised in April 2022 to try to follow the SIIT requirements given in the file ``ThesisTemplate\_format\_25Nov19.pdf" found from \url{https://reg.siit.tu.ac.th/registrar/requestform/ThesisTemplate25Nov19.pdf} and also in \url{https://reg.siit.tu.ac.th/registrar/downloadform.asp?flag=1&avs2321316=1}.
+In the latter address, you can find a LaTex template as well. This draft is the revision of that template.
+
+\section{Main Heading 1}
+
+In \LaTeX, we use the back tick and single quotation symbols to denote the start of a quotation. For example:
+\begin{lstlisting}[upquote=true]
+    ` single quotation '
+    `` double quotation ''
+\end{lstlisting}
+will give:
+
+`single quotation' and ``double quotation''
+
+If you try to use just quotation marks, this will result in "unmatched" quotation marks.
+
+\section{Main Heading 2}
+
+To cite sources, we use the \texttt{citep} command. For multiple citations, we can include them into one \texttt{citep}:
+\begin{lstlisting}
+    \citep{Ishii2011, Bird2007}
+\end{lstlisting}
+which gives \citep{Ishii2011, Bird2007}. If we are referring to the authors in text, we use \texttt{citet}:
+\begin{lstlisting}
+    \citet{Chorin1968}
+\end{lstlisting}
+this is particularly useful in the literature review when we want to say \citet{Chorin1968} did something.
+
+\subsection{Subsection 1}
+
+To create a list of abbreviations and symbols, we use the \texttt{nomencl} package with some customizations.
+To define an entry into the nomenclature, we use:
+\begin{lstlisting}
+    \nomtypeA{abbreviation}{description}%
+    \nomtypeS{symbol}{description}%
+\end{lstlisting}
+For example:
+\begin{lstlisting}
+    \nomtypeA{TFM}{two-fluid model}%
+    \nomtypeS{$\vb*{v}$}{velocity}%
+    \nomtypeS{$\vb*{\tau}$}{shear stress tensor}%
+\end{lstlisting}
+To generate the nomenclature, first compile the file then in the terminal, \texttt{cd} to your working directory and run \texttt{\lstinline|makeindex filename.nlo -s nomencl.ist -o filename.nls|}, and then compile again.
+
+\nomtypeA{TFM}{two-fluid model}%
+\nomtypeS{$\vb*{v}$}{velocity}%
+\nomtypeS{$\vb*{\tau}$}{shear stress tensor}%
+
+
+\subsubsection{Sub-Subsection 1}
+
+
+\subsubsection{Sub-Subsection 2}
+
+
+\subsection{Biblatex and Biber}
+For the citation and reference, we follow the APA style (\url{https://libguides.murdoch.edu.au/APA/text}). We use Biblatex and Biber instead of Bibtex.
+We need to configure our Latex editor, TexMaker, to use biber instead of bibtex. To do this we need to go ``Options", then ``Configure Texmaker" and change in the field Bib(la)tex from ``bibtex \%.aux" to ``biber \%.bcf" as shown in \cref{fig:texmaker_config_biber}. For more info, see \url{https://tex.stackexchange.com/questions/154751/biblatex-with-biber-configuring-my-editor-to-avoid-undefined-citations}. The link also shows how to configure TeXstudio, which is another latex editor.
+
+
+\begin{figure}
+    \centering
+    \includegraphics[width=0.9\linewidth]{texmaker_config_biber}
+    \caption{Texmaker Configuration to use Biblatex}
+    \label{fig:texmaker_config_biber}
+\end{figure}
+
+\subsection{URL Reference}
+Here is a clickable url link: \url{https://www.overleaf.com/learn/latex/Creating_a_document_in_LaTeX}. This is a beginner tutorial on using Latex. Overleaf is an online latex editor. You don't need to install anything to use latex there.
+
+\section{Equations}
+
+You can write an equation in the sentence as $x^2 + 1$ or in a separate sentence like
+\begin{equation}
+x = \sum_{n=0}^N z^n = \oint_{C} \vec{F} \cdot \vec{ds} = \frac{(\sqrt{x})^5}{\sin (x+\theta)}\label{eq:contour}
+\end{equation}
+We can refer to this equation as \cref{eq:contour} using the command \lstinline|\cref{label}| for in-text references and \lstinline|\Cref{label}| for when the reference is at the beginning of a sentence.  Note that SIIT requires equations to be aligned to the left margin. This is done by passing the option \textit{fleqn} to the \textit{amsmath} package. To remove the indentation, we use \lstinline|\setlength{\mathindent}{0cm}| in the preamble. For subequations, we use the subequations environment:
+\begin{subequations}
+    \begin{align}
+        x &= a+b, & y &= c*d, \\
+        z &= f^y, & \vb*{v} &= t^2,
+    \end{align}
+\end{subequations}
+Do not skip a line before and after any equation environment, as it will increase the spacing between the equation and the text.
+
+\section{Tables}
+
+An example of a simple table is shown in  \cref{tab:simple}. Note by default the table usually appears at top of a page.
+SIIT requires that the table must be left aligned, while the caption is left-aligned.
+
+\begin{table}[]
+\caption{Simple table}
+
+\begin{tabular}{ccl}
+    \hline
+    Item & Value & Comment\\ \hline
+    1 & 2 & left-aligned entry 555\\ \hline
+    2 & $x^2$ & oh! Equation in table!\\ \hline
+\end{tabular}
+\label{tab:simple}
+\end{table}
+
+A multicolumn table is shown in \cref{tab:multicol}. A multi-column multi-row table is shown in \cref{tab:multicol-multirow}, which is generated automatically from the website \url{https://www.tablesgenerator.com/}. We make it appear directly below by putting [h] for "here".
+
+\begin{table}[ht]
+\caption{Multi-column table}
+\begin{tabular}{|c|c|}
+    \hline
+    \multicolumn{2}{|c|}{Multi-column}\\ \hline
+    X&X\\
+    y & y \\ \hline
+\end{tabular}
+\label{tab:multicol}
+\end{table}
+
+\begin{table}[]
+\caption{Multi-column, multi-row table}
+\begin{tabular}{|l|llll|}
+\hline
+\multirow{2}{*}{Item} & \multicolumn{4}{l|}{SIIT}                                                    \\ \cline{2-5}
+                      & \multicolumn{2}{l|}{Rangsit}                    & \multicolumn{2}{l|}{BKD}   \\ \hline
+1                     & \multicolumn{1}{l|}{2} & \multicolumn{1}{l|}{3} & \multicolumn{1}{l|}{4} & 5 \\ \hline
+6                     & \multicolumn{1}{l|}{7} & \multicolumn{1}{l|}{8} & \multicolumn{1}{l|}{}  &   \\ \hline
+\end{tabular}
+\label{tab:multicol-multirow}
+\end{table}
+
+
+\section{Figures}
+\Cref{fig:siit2} shows a simple figure. \textbf{Figures should be placed in the images folder.}
+
+\begin{figure}
+\centering
+\includegraphics[width=.2\textwidth]{SIIT.png}
+\caption{SIIT Logo}
+\label{fig:siit2}
+\end{figure}
+
+\begin{figure}
+    \centering
+    \begin{subfigure}{0.45\textwidth}
+        \centering
+        \includegraphics[width=.2\textwidth]{SIIT.png}
+        \caption{}
+    \end{subfigure}
+    \begin{subfigure}{0.45\textwidth}
+        \centering
+        \includegraphics[width=.2\textwidth]{thammasat.png}
+        \caption{}
+    \end{subfigure}
+    \caption{Subfigures}
+    \label{fig:subfigs}
+\end{figure}
+
+\section{Presentation}
+We can also create nice presentation slides with LaTex. This is convenient since we already have our formulas in Latex. Examples of document classes are Beamer and Powerdot.  See Overleaf tutorial for more into and online examples.
+
+Also see a Beamer presentation example at \url{http://dx.doi.org/10.13140/RG.2.2.27010.76481}.
+
+We can also embed Latex equations into Microsoft Powerpoint too. One way to do that is via \textit{iguana}: \url{https://www.jonathanleroux.org/software/iguanatex/}.
+
+
+
+
+
+% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
