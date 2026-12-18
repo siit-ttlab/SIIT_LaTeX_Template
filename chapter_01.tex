@@ -2,8 +2,8 @@
 \chapter{INTRODUCTION}\label{ch:intro}
 %\titlespacing\chapter{0pt}{0pt}{0pt}
 
-This is a draft of the official Latex template for SIIT Master or PhD Thesis.
-It has been revised in April 2022 to try to follow the SIIT requirements given in the file ``ThesisTemplate\_format\_25Nov19.pdf" found from \url{https://reg.siit.tu.ac.th/registrar/requestform/ThesisTemplate25Nov19.pdf} and also in \url{https://reg.siit.tu.ac.th/registrar/downloadform.asp?flag=1&avs2321316=1}.
+This is a draft of the official LaTeX template for SIIT Master or PhD Thesis.
+It has been revised in December 2026 to try to follow the SIIT requirements given in the file ``revised\_02 ThesisTemplate-May\_25.pdf" found from \url{https://reg.siit.tu.ac.th/registrar/requestform/revised_02%20ThesisTemplate-May_25.pdf}.
 In the latter address, you can find a LaTex template as well. This draft is the revision of that template.
 
 \section{Main Heading 1}
@@ -36,20 +36,21 @@ this is particularly useful in the literature review when we want to say \citet{
 To create a list of abbreviations and symbols, we use the \texttt{nomencl} package with some customizations.
 To define an entry into the nomenclature, we use:
 \begin{lstlisting}
-    \nomtypeA{abbreviation}{description}%
-    \nomtypeS{symbol}{description}%
+    \nomenclature{abbreviation or symbol}{description}%
 \end{lstlisting}
 For example:
 \begin{lstlisting}
-    \nomtypeA{TFM}{two-fluid model}%
-    \nomtypeS{$\vb*{v}$}{velocity}%
-    \nomtypeS{$\vb*{\tau}$}{shear stress tensor}%
+    \nomenclature{TFM}{two-fluid model}%
+    \nomenclature{$\vb*{v}$}{velocity}%
+    \nomenclature{$\vb*{\tau}$}{shear stress tensor}%
 \end{lstlisting}
 To generate the nomenclature, first compile the file then in the terminal, \texttt{cd} to your working directory and run \texttt{\lstinline|makeindex filename.nlo -s nomencl.ist -o filename.nls|}, and then compile again.
 
-\nomtypeA{TFM}{two-fluid model}%
-\nomtypeS{$\vb*{v}$}{velocity}%
-\nomtypeS{$\vb*{\tau}$}{shear stress tensor}%
+The new version of the TU thesis does not allow separating the list into symbols, abbreviations, subscripts, etc. This is not ideal, but it is what it is.
+
+\nomenclature{TFM}{two-fluid model}%
+\nomenclature{$\vb*{v}$}{velocity}%
+\nomenclature{$\vb*{\tau}$}{shear stress tensor}%
 
 
 \subsubsection{Sub-Subsection 1}

@@ -47,9 +47,6 @@
 %\usepackage[plainpages=false]{hyperref}
 \PassOptionsToPackage{hyphens}{url}\usepackage{hyperref}
 %\usepackage{url}
-%\usepackage{amsmath}
-%\usepackage{amssymb}
-%\usepackage{amsthm}
 \usepackage[dvips]{graphicx}
 \usepackage[fleqn]{amsmath}
 \usepackage{amsthm}
@@ -94,7 +91,7 @@
 \setlength{\parskip}{1em}
 \renewcommand{\baselinestretch}{1.4}
 
-\usepackage{nomencl, etoolbox,ragged2e}
+\usepackage{nomencl,etoolbox,ragged2e}
 % need to run "makeindex thesis.nlo -s nomencl.ist -o thesis.nls" to generate the nomenclature
 
 
@@ -102,33 +99,23 @@
 %\usetikzlibrary{shapes.geometric, arrows} % for drawing flowcharts
 %\usepackage[siunitx]{circuitikz} % for drawing circuits
 
-%%% add indent in the first paragrapgh
-%\usepackage{indentfirst}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % Set up nomencl
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \makenomenclature
-%\RequirePackage{ifthen}
-%\renewcommand\nomgroup[1]{%
-    %    \item[\bfseries
-    %    \ifstrequal{#1}{A}{Abbreviations}{%
-        %        \ifstrequal{#1}{S}{Symbols}{}}]
-    %}
-\renewcommand{\nomname}{List of Abbreviations and Symbols}
-\newcommand{\nomsubtitle}[1]{\item[\bfseries #1]}
-\renewcommand\nomgroup[1]{\def\nomtemp{\csname nomstart#1\endcsname}\nomtemp}
+\renewcommand{\nomname}{List of Symbols/Abbreviations}
+\AtBeginDocument{\setlength{\nomlabelwidth}{\dimexpr0.5\textwidth-\labelsep\relax}}
+\setlength{\nomitemsep}{-\parsep}
+\makeatletter
+\renewcommand{\nompreamble}{%
+    \markboth{\nomname}{\nomname}%
+    \RaggedRight\noindent
+    \makebox[\dimexpr\nom@tempdim+\labelsep][l]{\textbf{Symbols/Abbreviations}}%
+    \textbf{Terms}\par
+    \vspace{-\topsep}\vspace{-\partopsep}\vspace{-\parskip}}
+\makeatother
 
-\newcommand{\nomstartA}{\item[\bfseries Abbreviations]\textbf{Terms}}
-\newcommand{\nomstartS}{\item[\bfseries Symbols]\textbf{Terms}}
-
-\renewcommand*{\nompreamble}{\markboth{\nomname}{\nomname}}
-\setlength{\nomlabelwidth}{4cm}
-
-\newcommand{\nomdescr}[1]{\parbox[t]{12cm}{\RaggedRight #1}}
-
-\newcommand{\nomtypeA}[3][]{\nomenclature[A#1]{#2}{\nomdescr{#3}}}
-\newcommand{\nomtypeS}[3][]{\nomenclature[S#1]{#2}{\nomdescr{#3}}}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % Change section font size and spacing
@@ -152,7 +139,6 @@
 % Customize alignment page number of Table of content
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-\usepackage{lipsum}
 \usepackage{titletoc}
 \titlecontents{chapter}
 [5em] %5.3
@@ -209,7 +195,7 @@
 % (edit each field)
 %
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-% Thesis Title in mixed case
+% Thesis Title in mixed case - don't use all-caps here
 \newcommand{\thesistitle}{Title}
 
 
@@ -233,7 +219,7 @@
 \newcommand{\thesisuni}{Thammasat University}
 
 % Degrees that student already has; separate degrees with \\
-\newcommand{\thesispastdegrees}{degree 1 (major), university, year\\degree 2 (major), university, year}
+%\newcommand{\thesispastdegrees}{degree 1 (major), university, year\\degree 2 (major), university, year}
 
 
 
@@ -333,7 +319,7 @@
     \begin{center}
         \begin{spacing}{1}
             \begin{figure}[h]
-                \center
+                \centering
                 \includegraphics[width=0.2\textwidth]{thammasat.png}
             \end{figure}
         \end{spacing}
@@ -353,53 +339,17 @@
                 %\MakeUppercase\thesisdegree\\
                 \MakeUppercase\thesisinstitute\\
                 \MakeUppercase\thesisuni\\
-                ACADEMIC YEAR \thesisyear\\
-                COPYRIGHT OF THAMMASAT UNIVERSITY\\
+                ACADEMIC YEAR \thesisyear
             }
         \end{spacing}
     \end{center}
     \newpage
 
-    %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-    %
-    % Title Page
-    % (do not edit)
-    %
-    %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-
-%
-%    \pagestyle{empty}
-%    \begin{center}
-%        \vspace*{6mm}
-%        \begin{spacing}{1.4}
-%            \textbf{\Large\MakeUppercase\thesistitle}
-%        \end{spacing}
-%        \vspace*{40mm}
-%        \textbf{BY}\\
-%        \vspace*{10mm}
-%        \textbf{\MakeUppercase\thesisauthor}
-%        %\vfill
-%        \vspace*{70mm}
-%        \begin{spacing}{1.3}
-%            \textbf{
-%                A THESIS SUBMITTED IN PARTIAL FULFILLMENT OF\\
-%                THE REQUIREMENTS FOR THE MASTER OF SCIENCE\\
-%                (ENGINEERING AND TECHNOLOGY)\\
-%                %\MakeUppercase\thesisdegree\\
-%                \MakeUppercase\thesisinstitute\\
-%                \MakeUppercase\thesisuni\\
-%                ACADEMIC YEAR \thesisyear\\
-%                COPYRIGHT OF THAMMASAT UNIVERSITY\\
-%            }
-%        \end{spacing}
-%    \end{center}
-%    \newpage
-
 
     %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
     %
     % Signatures
-    % (only edit the table of thesis committee)
+    % (only edit the table of thesis committee and the degree)
     %
     %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
     %\addcontentsline{toc}{section}{Signature Page}
@@ -436,6 +386,8 @@
             &&\raisebox{-1.5ex}{(Assistant\ Professor\ xx xx, Ph.D.)}\\[3.5ex]
             Member and Co-advisor && \\ \cline{3-3}
             &&\raisebox{-1.5ex}{(Professor\ xx xx, Ph.D.)}\\[3.5ex]
+            Member &&\\ \cline{3-3}
+            &&\raisebox{-1.5ex}{(Associate\ Professor\  xx xx, Ph.D.)}\\[3.5ex]
             Member &&\\ \cline{3-3}
             &&\raisebox{-1.5ex}{(Associate\ Professor\  xx xx, Ph.D.)}\\[3.5ex]
             Director &&\\ \cline{3-3}
@@ -486,10 +438,11 @@
                     Thesis Title & TITLE
                     \\
                     Author          & \thesisauthor \\
-                    Degree            & Master of Science (Engineering and \\
-                    &Technology)\\
+                    Degree            & Master of Science (Engineering and Technology)\\
+                    % for MEng/PhD, you may need to bump the word Technology to the next row
+                    % & Technology) \\
                     Faculty/University & Sirindhorn International Institute of Technology Thammasat University  \\
-                    Thesis Advisor     & Tanyakarn Treeratanaphitak, Ph.D                                                               \\
+                    Thesis Advisor     & advisor name \\
                     Academic Years     & YEAR                                                                                                             \\
                 \end{tabular}
                 %\end{adjustbox}
@@ -518,8 +471,8 @@
         % (do not edit here; instead edit the file ack.tex)
         %
         %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-        \addcontentsline{toc}{chapter}{ACKNOWLEDGMENTS}
-        \chapter*{ACKNOWLEDGMENTS}
+        \addcontentsline{toc}{chapter}{ACKNOWLEDGEMENTS}
+        \chapter*{ACKNOWLEDGEMENTS}
         { \parindent0.5in
             \indent
             \input{ack}
