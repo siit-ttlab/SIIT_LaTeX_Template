@@ -75,7 +75,7 @@
                        \else % e.g. appendix
                          \refstepcounter{chapter}% reset the chapter number for the appendices
                          \typeout{\@chapapp\space\thechapter.}%
-                         \addcontentsline{toc}{chapter}%		add appendix header
+                         \addcontentsline{toc}{appchapter}%		add appendix header
 %						 {\@chapapp\space\thechapter:\space#1}% e.g. Appendix A Title
 						 {\qquad\enspace \uppercase{\@chapapp} \space\thechapter}% e.g. Appendix A, with no title. Use \qquad (2em) and \enspace (0.5em) to indent.
                        \fi
@@ -139,8 +139,8 @@
   \chapter*{\listfigurename}
   \vskip 12\p@  % leave space after LIST OF FIGURES
 %  \large
-  Figures\hfill Page
-  \vskip 0\p@
+  Figures\hfill Page\par
+  \vspace{-1em}
   \@starttoc{lof}%
 }
 \renewcommand\listoftables{%
@@ -148,8 +148,8 @@
   \chapter*{\listtablename}
   \vskip 12\p@
 %  \large
-  Tables\hfill Page
-  \vskip 0\p@
+  Tables\hfill Page\par
+  \vspace{-1em}
   \@starttoc{lot}%
 }
 
@@ -170,7 +170,7 @@
     \clearpage
   \fi
   \@mainmatterfalse%
-\addtocontents{toc}{\protect\addvspace{15\p@}}
+%\addtocontents{toc}{\protect\addvspace{15\p@}}
 }
 
 % Format/width of TOC lines

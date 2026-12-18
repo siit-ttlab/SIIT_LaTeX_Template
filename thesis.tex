@@ -45,7 +45,8 @@
 %\usepackage{graphicx}
 %\usepackage{svn}
 %\usepackage[plainpages=false]{hyperref}
-\PassOptionsToPackage{hyphens}{url}\usepackage{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\usepackage[hidelinks]{hyperref}
 %\usepackage{url}
 \usepackage[dvips]{graphicx}
 \usepackage[fleqn]{amsmath}
@@ -110,6 +111,7 @@
 \makeatletter
 \renewcommand{\nompreamble}{%
     \markboth{\nomname}{\nomname}%
+    \vspace{1em}
     \RaggedRight\noindent
     \makebox[\dimexpr\nom@tempdim+\labelsep][l]{\textbf{Symbols/Abbreviations}}%
     \textbf{Terms}\par
@@ -126,7 +128,7 @@
 % em = roughly the width of an 'M' (uppercase) in the current font (it depends on the font used)
 % ex = roughly the height of an 'x' (lowercase) in the current font (it depends on the font used)
 % See more in https://www.overleaf.com/learn/latex/Lengths_in_LaTeX
-\titlespacing\chapter{0pt}{2em}{1em}  % set 2em before and 1.5em after the chapter heading
+\titlespacing*{\chapter}{0pt}{-\topskip}{1em}  % no space above the chapter heading, 1em after
 %\titlespacing\chapter{0pt}{12pt plus 4pt minus 2pt}{1.5em plus 2pt minus 2pt}
 \titlespacing\section{0pt}{1em}{1ex}
 \titlespacing\subsection{0pt}{1em}{1ex}
@@ -153,6 +155,19 @@
 {\thecontentslabel\enspace}%\thecontentslabel
 {\hspace*{-5.5em}}
 {\titlerule*[1pc]{}\contentspage}%]
+
+% Appendix A, B, ... in the TOC: same as chapter lines but with section spacing
+\makeatletter
+\providecommand*{\toclevel@appchapter}{0}% level for PDF bookmarks
+\def\ttll@appchapter{0}% level for titletoc
+\makeatother
+\titlecontents{appchapter}
+[5em]
+{\smallskip}
+{}
+{\hspace*{-5.5em}}
+{\titlerule*[1pc]{}\contentspage}
+
 
 \titlecontents{subsection}
 [2em] % indent for subsection
@@ -300,6 +315,8 @@
 % list the item which tab indent after the first line
 \usepackage{enumitem}
 
+
+
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %
 % Font Cover
@@ -334,8 +351,8 @@
         \begin{spacing}{1.3}
             \textbf{
                 A THESIS SUBMITTED IN PARTIAL FULFILLMENT OF\\
-                THE REQUIREMENTS FOR THE MASTER OF SCIENCE\\
-                (ENGINEERING AND TECHNOLOGY)\\
+                THE REQUIREMENTS FOR THE DEGREE OF MASTER OF\\
+                SCIENCE (ENGINEERING AND TECHNOLOGY)\\
                 %\MakeUppercase\thesisdegree\\
                 \MakeUppercase\thesisinstitute\\
                 \MakeUppercase\thesisuni\\
@@ -370,18 +387,18 @@
         \MakeUppercase\thesistitle\\
         \vspace*{5mm}
         was approved as partial fulfillment of the requirements for\\
-        the Master of Science (Engineering and Technology)\\
+        the degree of Master of Science (Engineering and Technology)\\
         \vspace*{4mm}
         on \thesisdate\\
     \end{center}
     \vspace*{0mm}
     \begin{table}[h]
         \setlength{\tabcolsep}{0.7ex}
-        \begin{tabular}{llrl}
+        \begin{tabular*}{\textwidth}{@{}l@{\extracolsep{\fill}}lr@{\extracolsep{0pt}}l@{}}
             %%============================================================================
             %% Example for PhD Thesis
-            Chairperson && \\ \cline{3-3}
-            &&\raisebox{-1.5ex}{(Assistant\ Professor\  xx xx, Ph.D.)}\\[3.5ex]
+            Chairperson && \rule{10.5cm}{0pt}\\ \cline{3-3}
+            &&\raisebox{-1.5ex}{(Assistant\ Professor\ Firstname Surname, Ph.D.)}\\[3.5ex]
             Member and Advisor && \\ \cline{3-3}
             &&\raisebox{-1.5ex}{(Assistant\ Professor\ xx xx, Ph.D.)}\\[3.5ex]
             Member and Co-advisor && \\ \cline{3-3}
@@ -391,11 +408,11 @@
             Member &&\\ \cline{3-3}
             &&\raisebox{-1.5ex}{(Associate\ Professor\  xx xx, Ph.D.)}\\[3.5ex]
             Director &&\\ \cline{3-3}
-            &&\raisebox{-1.5ex}{(Associate\ Professor\ Kriengsak Panuwatwanich, Ph.D. )}\\[3.5ex]
+            &&\raisebox{-1.5ex}{(Associate\ Professor\ Kriengsak Panuwatwanich, Ph.D.)}\\[3.5ex]
             %
             %%External Examiner: Professor\ Dr.\ xx xx\\[3.5ex]
             %%============================================================================
-        \end{tabular}
+        \end{tabular*}
     \end{table}
 
     \newpage
@@ -420,7 +437,7 @@
 
     \pagestyle{fancy}
     \pagenumbering{arabic}  % Show page number in ROMAN
-    \renewcommand*{\thepage}{(~\arabic{page}~)}
+    \renewcommand*{\thepage}{(\arabic{page})}
     \fancyhf{} % sets both header and footer to nothing
     \renewcommand{\headrulewidth}{0pt}
     \fancyhead[R]{\thepage}
@@ -435,15 +452,16 @@
             % \begin{adjustbox}{width=1.0 \textwidth}
                 \begin{tabular}{p{5.8cm} p{8.2cm}}
                     %\hline\noalign{\smallskip}
-                    Thesis Title & TITLE
+                    Thesis Title & \MakeUppercase\thesistitle
                     \\
                     Author          & \thesisauthor \\
                     Degree            & Master of Science (Engineering and Technology)\\
                     % for MEng/PhD, you may need to bump the word Technology to the next row
                     % & Technology) \\
-                    Faculty/University & Sirindhorn International Institute of Technology Thammasat University  \\
-                    Thesis Advisor     & advisor name \\
-                    Academic Years     & YEAR                                                                                                             \\
+                    Faculty/University & Sirindhorn International Institute of Technology/ Thammasat University  \\
+                    Thesis Advisor     & advisor name, Ph.D. \\
+                    Thesis Co-Advisor     & co-advisor name, Ph.D. \\
+                    Academic Years     & YEAR \\
                 \end{tabular}
                 %\end{adjustbox}
             \end{center}
@@ -452,13 +470,11 @@
 
 
         %
-        \vspace*{10mm}
+        \vspace{1em}
         \begin{center}
             \textbf{\LARGE ABSTRACT}
         \end{center}
-        \vspace*{10mm}
-        \indent
-
+        \vspace{1em}
 
 
         \input{abstract}
@@ -473,6 +489,7 @@
         %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
         \addcontentsline{toc}{chapter}{ACKNOWLEDGEMENTS}
         \chapter*{ACKNOWLEDGEMENTS}
+        \vspace{1em}
         { \parindent0.5in
             \indent
             \input{ack}
@@ -487,14 +504,13 @@
         % (comment/uncomment any tables/lists that you desire)
         %
         %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-        \addcontentsline{toc}{chapter}{TABLE OF CONTENTS}
         \tableofcontents
-        \newpage
-        \addcontentsline{toc}{chapter}{LIST OF FIGURES}
-        \listoffigures
         \newpage
         \addcontentsline{toc}{chapter}{LIST OF TABLES}
         \listoftables
+        \newpage
+        \addcontentsline{toc}{chapter}{LIST OF FIGURES}
+        \listoffigures
         \newpage
         %\addcontentsline{toc}{section}{List of Listings}
         %\lstlistoflistings
@@ -506,7 +522,7 @@
         % List of Acronyms (Optional)
         %
         %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-         \addcontentsline{toc}{chapter}{LIST OF ABBREVIATIONS AND SYMBOLS}
+         \addcontentsline{toc}{chapter}{LIST OF SYMBOLS/ABBREVIATIONS}
          % run 'makeindex thesis.nlo -s nomencl.ist -o thesis.nls' in the command line
          % in this folder after the first compilation to generate the nomenclature
          \printnomenclature
@@ -551,36 +567,8 @@
 
         \addcontentsline{toc}{chapter}{REFERENCES}
 
-        %% These two commands are for when using BibTeX (i.e. most common)
-        %% Change 'refs' to be the name of your .bib file
-        %\bibliographystyle{abbrv}
-        %\bibliographystyle{plain}
-
-        %\bibliographystyle{apalike}
-
         \printbibliography[resetnumbers=true,title={References}]
 
-        %%\usepackage[round]{natbib}
-        %%%to your preamble for round brackets.
-        %%%For regular in text citations, use
-        %%\citet{<key>} % or \cite{<key>}
-        %%%and for citations enclosed in parentheses use
-        %%\citep{<key>}
-
-
-
-
-
-
-
-
-        %or
-        %\input{thesis_ref}
-        %% In the final version of your thesis you may copy the generated .bbl file
-        %% to a .tex file (e.g. copy thesis.bbl to refs.tex) and input that .tex
-        %% file. This allows you to make minor manual edits to the references.
-        %% Uncomment the following line; comment out the two above commands.
-        %\input{refs}
 
 
         %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -591,8 +579,7 @@
         %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
         %=========Add 1 page before Appendix===============
         \newpage
-        \addtocontents{toc}{\protect\addvspace{15pt}}
-        \addcontentsline{toc}{chapter}{APPENDICES}
+        \addtocontents{toc}{\protect\contentsline{chapter}{APPENDICES}{}{}}
         %\addcontentsline{toc}{chapter}{APPENDIX} % change to this if only one appendix chapter
         \topskip0pt
         \vspace*{\fill}
@@ -617,7 +604,7 @@
         \appendix
         %\begin{appendices}
         \input{appendixA}
-%        \input{appendixB}
+        \input{appendixB}
         %\end{appendices}
 
 
@@ -640,23 +627,23 @@
         \begin{refsection}[publications]
         \begin{table}[h]
             \setlength{\tabcolsep}{0.7ex}
-            \begin{tabular}{lllllllllll}
+            \noindent\begin{tabular}{@{}llllllllllll}
                 %%============================================================================
-                Name &&&&& \hspace*{25mm} \thesisauthor\\
-                Date of Birth &&&&& \hspace*{25mm}  DOB \\
-                Education &&&&& \hspace*{25mm} year: degree\\
-                &&&&& \hspace*{25mm} major\\
-                &&&&& \hspace*{25mm} uni\\
+                Name &&&&&&& \hspace*{25mm} \thesisauthor\\
+                Education &&&&&&& \hspace*{25mm} year: degree (major)\\
+                &&&&&&& \hspace*{25mm} uni\\
                 %%============================================================================
             \end{tabular}
         \end{table}
         %
 
+        % populate list of publications - pulled from publications.bib
         \noindent Publications
         \nocite{*}
         \vspace{-1em}
         \printbibliography[resetnumbers=true,heading=none]
         \noindent
+
         \end{refsection}
 
 
